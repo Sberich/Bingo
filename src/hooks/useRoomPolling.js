@@ -8,14 +8,21 @@ export function useRoomPolling({
   setCurrentClues,
   setLatestClueText,
   setTimerData,
+  setNearBingoCount,
+  setReadyBingoCount,
+  setLatestEra,
+  setRevealedFlashcard,
   resetGame,
   showToast
 }) {
   useEffect(() => {
     let interval = null;
+    let isCancelled = false;
+    let isFetching = false;
 
     const fetchRoomStatus = async () => {
-      if (!roomCode || !inGame) return;
+      if (!roomCode || !inGame || isFetching || isCancelled) return;
+      isFetching = true;
       try {
         const res = await fetch(`${scriptUrl}?action=getRoomStatus&roomCode=${encodeURIComponent(roomCode)}&_t=${Date.now()}`);
         if (!res.ok) {
@@ -23,6 +30,7 @@ export function useRoomPolling({
           return;
         }
         const data = await res.json();
+        if (isCancelled) return;
         
         if (data.status === 'success') {
           if (data.roomStatus === 'ended') {
@@ -38,11 +46,22 @@ export function useRoomPolling({
               }
           }
           if (data.timerData) {
-              setTimerData(data.timerData);
+              setTimerData({
+                ...data.timerData,
+                serverTime: data.serverTime || data.timerData.serverTime || Date.now()
+              });
           }
+          setNearBingoCount?.(data.nearBingoCount || 0);
+          setReadyBingoCount?.(data.readyBingoCount || 0);
+          setLatestEra?.(data.latestEra || '');
+          setRevealedFlashcard?.(data.revealedFlashcard || null);
         }
       } catch (err) {
-        console.error('Polling error:', err);
+        if (!isCancelled) {
+          console.error('Polling error:', err);
+        }
+      } finally {
+        isFetching = false;
       }
     };
 
@@ -52,7 +71,22 @@ export function useRoomPolling({
     }
     
     return () => {
+      isCancelled = true;
       if (interval) clearInterval(interval);
     };
-  }, [inGame, roomCode, scriptUrl, setPlayers, setCurrentClues, setLatestClueText, setTimerData, resetGame, showToast]);
+  }, [
+    inGame,
+    roomCode,
+    scriptUrl,
+    setPlayers,
+    setCurrentClues,
+    setLatestClueText,
+    setTimerData,
+    setNearBingoCount,
+    setReadyBingoCount,
+    setLatestEra,
+    setRevealedFlashcard,
+    resetGame,
+    showToast
+  ]);
 }

@@ -800,3 +800,205 @@ input:focus {
     margin-top: 0.1rem;
   }
 }
+
+/* -------------------------------------
+   ENHANCEMENTS 1-4: NEAR-WIN, SOUND, QR, FLASHCARD
+--------------------------------------- */
+@keyframes nearWinPulse {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(241, 196, 15, 0.35), inset 0 0 8px rgba(241, 196, 15, 0.18);
+    border-color: rgba(241, 196, 15, 0.85);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(241, 196, 15, 0.9), inset 0 0 14px rgba(255, 193, 7, 0.32);
+    border-color: #ffe082;
+  }
+}
+
+.bingo-cell.near-win {
+  border: 2px dashed var(--color-gold-light);
+  background: linear-gradient(135deg, rgba(241, 196, 15, 0.18), rgba(212, 175, 55, 0.08));
+  animation: nearWinPulse 1.2s ease-in-out infinite;
+}
+
+.tension-banner {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.18), rgba(255, 152, 0, 0.2), rgba(212, 175, 55, 0.18));
+  border: 1px solid rgba(241, 196, 15, 0.65);
+  color: #ffe082;
+  border-radius: 10px;
+  padding: 0.45rem 0.8rem;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: center;
+  animation: pulseGlow 1.6s infinite;
+}
+
+.tension-banner.ready {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.35), rgba(241, 196, 15, 0.4), rgba(212, 175, 55, 0.35));
+  border-color: #ffd54f;
+  color: #fff;
+}
+
+.teacher-tension-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.clue-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.era-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--color-gold-light);
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  white-space: nowrap;
+}
+
+.flashcard-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(28, 28, 30, 0.85));
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  text-align: left;
+}
+
+.flashcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--color-gold);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.flashcard-period {
+  font-weight: 400;
+  color: var(--color-gold-light);
+  opacity: 0.85;
+}
+
+.flashcard-answer {
+  color: #a5d6a7;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.flashcard-fact {
+  color: var(--color-text-light);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.teacher-utility-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.btn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--color-gold-light);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-chip:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.btn-sound-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.1);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.btn-sound-mini:hover {
+  background: rgba(212, 175, 55, 0.25);
+}
+
+.qr-modal {
+  padding: 2rem 1.5rem;
+  max-width: 380px;
+  width: 92%;
+  text-align: center;
+}
+
+.qr-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 16px;
+  border: 3px solid var(--color-gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  margin: 0.5rem auto 1rem;
+}
+
+.qr-image {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 65vw;
+  max-height: 65vw;
+}
+
+.qr-placeholder {
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.qr-room-code {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+}
+
+.qr-room-code span {
+  color: var(--color-gold);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
